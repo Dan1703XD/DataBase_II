@@ -10,21 +10,21 @@ use master;
 go
 
 --Validar existencia base de datos
-IF DB_ID ('Turismo_JLLB') is not null
+IF DB_ID ('Turismo_ADVM') is not null
 begin
-	DROP DATABASE Turismo_JLLB;
-	print 'Base de datos Turismo_JLLB Eliminada';
+	DROP DATABASE Turismo_ADVM;
+	print 'Base de datos Turismo_ADVM Eliminada';
 end
 go
 
 --Crear la base de datos
-CREATE DATABASE Turismo_JLLB;
-print 'Se ha creado la base de datos Turismo_JLLB';
+CREATE DATABASE Turismo_ADVM;
+print 'Se ha creado la base de datos Turismo_ADVM';
 go
 
 --usar la base de datos creado
-use Turismo_JLLB;
-print 'Usando Turismo_JLLB';
+use Turismo_ADVM;
+print 'Usando Turismo_ADVM';
 go
 
 --Crear esquema
@@ -72,14 +72,14 @@ begin
 end;
 go
 
-if SCHEMA_ID(N'JLLB') is null
+if SCHEMA_ID(N'ADVM') is null
 begin
-	EXEC (N'Create Schema JLLB Authorization dbo;');
-	print 'Esquema JLLB Creado';
+	EXEC (N'Create Schema ADVM Authorization dbo;');
+	print 'Esquema ADVM Creado';
 end 
 else
 begin
-	print 'Esquema JLLB existe';
+	print 'Esquema ADVM existe';
 end;
 go
 
@@ -121,14 +121,14 @@ Creacion de Tablas
 -- Crear la Tabla
 */
 -- Crear Tabla Pais
-if OBJECT_ID('JLLB.Pais', 'U') is not null
+if OBJECT_ID('ADVM.Pais', 'U') is not null
 begin
-	Drop Table JLLB.pais;
-	print 'La tabla JLLB.Pais Eliminada'; 
+	Drop Table ADVM.pais;
+	print 'La tabla ADVM.Pais Eliminada'; 
 end
 go
 
-CREATE TABLE JLLB.Pais (
+CREATE TABLE ADVM.Pais (
 	--primera forma poner PK
 	idpais int primary key identity(1,1),
 	nombrepais varchar(40) not null,
@@ -139,18 +139,18 @@ CREATE TABLE JLLB.Pais (
 	constraint UQ_codigoiso
 	UNIQUE (codigoiso)
 );
-print 'La tabla jllb.Pais creada';
+print 'La tabla ADVM.Pais creada';
 go
 
 --crear tabla nacionalidad
-if OBJECT_ID('JLLB.Nacionalidad', 'U') is not null
+if OBJECT_ID('ADVM.Nacionalidad', 'U') is not null
 begin
-	Drop Table JLLB.Nacionalidad;
-	print 'La tabla JLLB.Nacionalidad Eliminada'; 
+	Drop Table ADVM.Nacionalidad;
+	print 'La tabla ADVM.Nacionalidad Eliminada'; 
 end
 go
 
-CREATE TABLE JLLB.Nacionalidad (
+CREATE TABLE ADVM.Nacionalidad (
 	idnacionalidad int identity(1,1),
 	nomnacionalidad varchar(80) not null,
 	idpais int not null,
@@ -160,20 +160,20 @@ CREATE TABLE JLLB.Nacionalidad (
 	constraint UQ_nacionalidad
 	UNIQUE (nomnacionalidad),
 	constraint FK_pais_nacionalidad
-	foreign key (idpais) References JLLB.pais (idpais)
+	foreign key (idpais) References ADVM.pais (idpais)
 );
 print 'Tabla Nacionalidad Creada';
 go
 
 --Crear tabla region (Departamento)
-if OBJECT_ID('JLLB.Region', 'U') is not null
+if OBJECT_ID('ADVM.Region', 'U') is not null
 begin
-	Drop Table JLLB.Region;
-	print 'La tabla JLLB.Region Eliminada'; 
+	Drop Table ADVM.Region;
+	print 'La tabla ADVM.Region Eliminada'; 
 end
 go
 
-CREATE TABLE JLLB.Region (
+CREATE TABLE ADVM.Region (
 	idregion int identity (1,1),
 	nomregion varchar (80) not null,
 	codigoubigeo varchar(3) not null,--CAJ, LIM, CUS
@@ -182,20 +182,20 @@ CREATE TABLE JLLB.Region (
 	constraint PK_region primary key (idregion),
 	constraint UQ_nomregion UNIQUE (nomregion),
 	constraint FK_region_pais
-	foreign key (idpais) References JLLB.Pais (idpais)
+	foreign key (idpais) References ADVM.Pais (idpais)
 );
 print 'Tabla Region Creada';
 go
 
 --Crear tabla subregion (Provincia)
-if OBJECT_ID('JLLB.SubRegion', 'U') is not null
+if OBJECT_ID('ADVM.SubRegion', 'U') is not null
 begin
-	Drop Table JLLB.SubRegion;
-	print 'La tabla JLLB.SubRegion Eliminada'; 
+	Drop Table ADVM.SubRegion;
+	print 'La tabla ADVM.SubRegion Eliminada'; 
 end
 go
 
-CREATE TABLE jllb.Subregion (
+CREATE TABLE ADVM.Subregion (
 	idsubregion int identity(1,1),
 	nomsubregion nvarchar(100) not null,
 	codigo_ubigeo varchar(4) not null,
@@ -204,20 +204,20 @@ CREATE TABLE jllb.Subregion (
 	constraint PK_subregion primary key (idsubregion),
 	constraint FK_subregion_region
 	foreign key (idregion)
-	references jllb.region (idregion)
+	references ADVM.region (idregion)
 );
 print 'Tabla Subregion creada';
 go
 
 --Crear tabla ciudad o distrito
-if OBJECT_ID('JLLB.ciudad', 'U') is not null
+if OBJECT_ID('ADVM.ciudad', 'U') is not null
 begin
-	Drop Table JLLB.Ciudad;
-	print 'La tabla JLLB.Ciudad Eliminada'; 
+	Drop Table ADVM.Ciudad;
+	print 'La tabla ADVM.Ciudad Eliminada'; 
 end
 go
 
-CREATE TABLE JLLB.Ciudad (
+CREATE TABLE ADVM.Ciudad (
 	idciudad int identity(1,1),
 	nomciudad varchar(80) not null,
 	codigo_ubigeo varchar(6),
@@ -226,7 +226,7 @@ CREATE TABLE JLLB.Ciudad (
 	constraint PK_ciudad primary key (idciudad),
 	constraint FK_ciudad_subregion
 	foreign key (idsubregion)
-	References JLLB.Subregion (idsubregion)
+	References ADVM.Subregion (idsubregion)
 );
 print 'Tabla Ciudad creada';
 go
@@ -296,7 +296,7 @@ CREATE TABLE RRHH.Persona (
 	References RRHH.TipoDocumento (idtipodocumento),
 	constraint FK_persona_nacionalidad
 	foreign key (idnacionalidad)
-	References JLLB.Nacionalidad (idnacionalidad)
+	References ADVM.Nacionalidad (idnacionalidad)
 );
 print 'Tabla Persona Creada';
 go
@@ -321,14 +321,14 @@ print 'Tabla Cargo Creada';
 go
 
 --Crear tabla Direccion 
-if OBJECT_ID('jllb.Direccion', 'U') is not null
+if OBJECT_ID('ADVM.Direccion', 'U') is not null
 begin
-	Drop Table jllb.Direccion;
-	print 'La tabla jllb.Direccion Eliminada'; 
+	Drop Table ADVM.Direccion;
+	print 'La tabla ADVM.Direccion Eliminada'; 
 end
 go
 
-CREATE TABLE JLLB.Direccion (
+CREATE TABLE ADVM.Direccion (
 	iddireccion int identity(1,1),
 	idciudad int not null,
 	tipo_calle nvarchar(50) not null, --Av. Jr. Psje. Prolong. AA.HH.
@@ -344,7 +344,7 @@ CREATE TABLE JLLB.Direccion (
 	fecha_registro datetime default getdate(),
 	constraint PK_direccion primary key (iddireccion),
 	constraint FK_direccion_ciudad
-	foreign key (idciudad) References jllb.ciudad(idciudad)
+	foreign key (idciudad) References ADVM.ciudad(idciudad)
 );
 print 'Tabla Direccion Creada';
 go
@@ -435,7 +435,7 @@ CREATE TABLE Ventas.Direccion_Cliente (
 	constraint FK_direccion_cliente_persona
 	foreign key (idpersona) References RRHH.Persona (idpersona),
 	constraint FK_direccion_cliente
-	foreign key (iddireccion) References jllb.Direccion (iddireccion)
+	foreign key (iddireccion) References ADVM.Direccion (iddireccion)
 );
 print 'Tabla Direccion Cliente Creada';
 go
@@ -464,7 +464,7 @@ CREATE TABLE RRHH.Direccion_Empleado (
 	constraint FK_direccion_empleado_persona
 	foreign key (idpersona) References RRHH.Persona (idpersona),
 	constraint FK_direccion_empleado
-	foreign key (iddireccion) References jllb.Direccion (iddireccion)
+	foreign key (iddireccion) References ADVM.Direccion (iddireccion)
 );
 print 'Tabla Direccion Empleado Creada';
 go
@@ -542,7 +542,7 @@ CREATE TABLE Compras.Direccion_Proveedor (
 	constraint FK_direccion_empleado_persona
 	foreign key (idpersona) References RRHH.Persona (idpersona),
 	constraint FK_direccion_empleado
-	foreign key (iddireccion) References jllb.Direccion (iddireccion)
+	foreign key (iddireccion) References ADVM.Direccion (iddireccion)
 );
 print 'Tabla Direccion Proveedor Creada';
 go
@@ -614,7 +614,7 @@ CREATE TABLE Hospedaje.Direccion_Alojamiento (
 	foreign key (idalojamiento) references 
 	Hospedaje.Alojamiento (idalojamiento),
 	constraint FK_id_direccion 
-	foreign key (iddireccion) references jllb.Direccion(iddireccion)
+	foreign key (iddireccion) references ADVM.Direccion(iddireccion)
 );
 print 'Tabla Direccion_Alojamiento creado';
 go
@@ -739,7 +739,7 @@ CREATE TABLE Lugar.Direccion_LugarTuristico (
 	constraint FK_id_lugar_turistico
 	foreign key (idlugarturistico) references Lugar.Lugar_Turistico (idlugarturistico),
 	constraint FK_id_direccion_lugar_t
-	foreign key (iddireccion) references jllb.direccion(iddireccion)
+	foreign key (iddireccion) references ADVM.direccion(iddireccion)
 );
 PRINT 'Tabla Direccion_LugarTuristico creada';
 go
