@@ -139,7 +139,7 @@ CREATE TABLE ADVM.Pais (
 	constraint UQ_codigoiso
 	UNIQUE (codigoiso)
 );
-print 'La tabla ADVM.Pais creada';
+print 'La tabla advm.Pais creada';
 go
 
 --crear tabla nacionalidad
@@ -195,7 +195,7 @@ begin
 end
 go
 
-CREATE TABLE ADVM.Subregion (
+CREATE TABLE advm.Subregion (
 	idsubregion int identity(1,1),
 	nomsubregion nvarchar(100) not null,
 	codigo_ubigeo varchar(4) not null,
@@ -204,7 +204,7 @@ CREATE TABLE ADVM.Subregion (
 	constraint PK_subregion primary key (idsubregion),
 	constraint FK_subregion_region
 	foreign key (idregion)
-	references ADVM.region (idregion)
+	references advm.region (idregion)
 );
 print 'Tabla Subregion creada';
 go
@@ -301,6 +301,7 @@ CREATE TABLE RRHH.Persona (
 print 'Tabla Persona Creada';
 go
 
+GO
 --Crear tabla Persona 
 if OBJECT_ID('RRHH.Cargo', 'U') is not null
 begin
@@ -321,10 +322,10 @@ print 'Tabla Cargo Creada';
 go
 
 --Crear tabla Direccion 
-if OBJECT_ID('ADVM.Direccion', 'U') is not null
+if OBJECT_ID('advm.Direccion', 'U') is not null
 begin
-	Drop Table ADVM.Direccion;
-	print 'La tabla ADVM.Direccion Eliminada'; 
+	Drop Table advm.Direccion;
+	print 'La tabla advm.Direccion Eliminada'; 
 end
 go
 
@@ -344,7 +345,7 @@ CREATE TABLE ADVM.Direccion (
 	fecha_registro datetime default getdate(),
 	constraint PK_direccion primary key (iddireccion),
 	constraint FK_direccion_ciudad
-	foreign key (idciudad) References ADVM.ciudad(idciudad)
+	foreign key (idciudad) References advm.ciudad(idciudad)
 );
 print 'Tabla Direccion Creada';
 go
@@ -435,7 +436,7 @@ CREATE TABLE Ventas.Direccion_Cliente (
 	constraint FK_direccion_cliente_persona
 	foreign key (idpersona) References RRHH.Persona (idpersona),
 	constraint FK_direccion_cliente
-	foreign key (iddireccion) References ADVM.Direccion (iddireccion)
+	foreign key (iddireccion) References advm.Direccion (iddireccion)
 );
 print 'Tabla Direccion Cliente Creada';
 go
@@ -464,7 +465,7 @@ CREATE TABLE RRHH.Direccion_Empleado (
 	constraint FK_direccion_empleado_persona
 	foreign key (idpersona) References RRHH.Persona (idpersona),
 	constraint FK_direccion_empleado
-	foreign key (iddireccion) References ADVM.Direccion (iddireccion)
+	foreign key (iddireccion) References advm.Direccion (iddireccion)
 );
 print 'Tabla Direccion Empleado Creada';
 go
@@ -542,7 +543,7 @@ CREATE TABLE Compras.Direccion_Proveedor (
 	constraint FK_direccion_empleado_persona
 	foreign key (idpersona) References RRHH.Persona (idpersona),
 	constraint FK_direccion_empleado
-	foreign key (iddireccion) References ADVM.Direccion (iddireccion)
+	foreign key (iddireccion) References advm.Direccion (iddireccion)
 );
 print 'Tabla Direccion Proveedor Creada';
 go
@@ -614,7 +615,7 @@ CREATE TABLE Hospedaje.Direccion_Alojamiento (
 	foreign key (idalojamiento) references 
 	Hospedaje.Alojamiento (idalojamiento),
 	constraint FK_id_direccion 
-	foreign key (iddireccion) references ADVM.Direccion(iddireccion)
+	foreign key (iddireccion) references advm.Direccion(iddireccion)
 );
 print 'Tabla Direccion_Alojamiento creado';
 go
@@ -739,7 +740,7 @@ CREATE TABLE Lugar.Direccion_LugarTuristico (
 	constraint FK_id_lugar_turistico
 	foreign key (idlugarturistico) references Lugar.Lugar_Turistico (idlugarturistico),
 	constraint FK_id_direccion_lugar_t
-	foreign key (iddireccion) references ADVM.direccion(iddireccion)
+	foreign key (iddireccion) references advm.direccion(iddireccion)
 );
 PRINT 'Tabla Direccion_LugarTuristico creada';
 go
@@ -767,7 +768,7 @@ go
 if OBJECT_ID('Transporte.Vehiculo', 'U') is not null
 begin
 	Drop Table Transporte.Vehiculo;
-	print 'La tabla Transporte.Vehiculo Eliminada'; 
+	print 'La tabla Vehiculo Eliminada'; 
 end
 go
 
@@ -778,9 +779,8 @@ CREATE TABLE Transporte.Vehiculo (
 	constraint FK_vehiculo_proveedor
 	foreign key (idproveedor) references Compras.Proveedor (idpersona),
 	idtipotransporte int not null,
-constraint FK_transporte_tipo
-Foreign Key (idtipotransporte) References
-Transporte. Tipo_Transporte(idtipotransporte),
+	constraint FK_transporte_tipo
+	Foreign key (idtipotransporte) References Transporte.Tipo_Transporte (idtipotransporte),
 	placa varchar(10) not null,
 	constraint UQ_placa UNIQUE (placa),
 	marca varchar(50),
@@ -851,6 +851,12 @@ create table Lugar.Paquete(
 );
 print 'Tabla Paquete Creada';
 go
+
+ALTER TABLE LUGAR.PAQUETE
+ADD descripcion varchar(MAX) null
+
+ALTER TABLE LUGAR.PAQUETE
+ALTER COLUMN descripcion varchar(MAX) null
 
 --Crear tabla Medio_Pago
 if OBJECT_ID('Ventas.Medio_Pago', 'U') is not null
